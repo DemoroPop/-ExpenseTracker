@@ -44,7 +44,7 @@ namespace ExpenseTracker.Web.Controllers
             }
             if (!string.IsNullOrEmpty(category))
             {
-                expenses = expenses.Where(e => e.Category == category);
+                expenses = expenses.Where(e => e.Category.Name == category);
             }
             if (minAmount != null)
             {
@@ -70,7 +70,7 @@ namespace ExpenseTracker.Web.Controllers
             model.MonthTotal = monthtotal;
 
             model.ByCategory = expenses
-                .GroupBy(e => e.Category)
+                .GroupBy(e => e.Category.Name)
                 .Select(g => new CategorySum
                 {
                     Category = g.Key,

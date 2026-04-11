@@ -11,9 +11,10 @@ namespace ExpenseTracker.Web.Models
         public DateTime Date { get; set; }
         [StringLength(500)]
         public string? Description { get; set; }
+        
+        public Category Category { get; set; }
         [Required]
-        [StringLength(100)]
-        public string Category { get; set; }
+        public int CategoryId {  get; set; }
         public string UserId { get; set; }
     }
 }
