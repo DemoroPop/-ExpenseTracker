@@ -12,9 +12,9 @@ namespace ExpenseTracker.Web.Models
         [StringLength(500)]
         public string? Description { get; set; }
         
-        public Category Category { get; set; }
+        public Category?  Category { get; set; }
         [Required]
         public int CategoryId {  get; set; }
-        public string UserId { get; set; }
+        public string? UserId { get; set; }
     }
 }

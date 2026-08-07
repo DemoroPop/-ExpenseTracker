@@ -1,4 +1,4 @@
-﻿using ExpenseTracker.Web.Data;
+п»їusing ExpenseTracker.Web.Data;
 using ExpenseTracker.Web.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -27,11 +27,17 @@ namespace ExpenseTracker.Web.Controllers
         {
             string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             IQueryable<Expense> expenses = _context.Expenses;
-
+            expenses = expenses.Include(e => e.Category);
             expenses = expenses.Where(e => e.UserId == userId);
 
-            return View(await _context.Expenses.ToListAsync());
-            
+
+            return View(await expenses.ToListAsync());
+
+        }
+        private void LoadCategories()
+        {
+            var categories = _context.Categories.ToList();
+            ViewBag.CategoryList = categories;
         }
 
         // GET: Expenses/Details/5
@@ -39,7 +45,7 @@ namespace ExpenseTracker.Web.Controllers
         {
             if (id == null)
             {
-              
+
                 return NotFound();
             }
             string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -56,27 +62,29 @@ namespace ExpenseTracker.Web.Controllers
         // GET: Expenses/Create
         public IActionResult Create()
         {
+            LoadCategories();
             return View();
         }
 
-        // POST: Expenses/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Amount,Date,Description,Category")] Expense expense)
+        public async Task<IActionResult> Create([Bind("Id,Amount,Date,Description,CategoryId")] Expense expense)
         {
+
             if (ModelState.IsValid)
             {
                 string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 expense.UserId = userId;
+
                 _context.Add(expense);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+            LoadCategories();
             return View(expense);
         }
-       
+
 
         // GET: Expenses/Edit/5
         public async Task<IActionResult> Edit(int? id)
@@ -95,8 +103,6 @@ namespace ExpenseTracker.Web.Controllers
         }
 
         // POST: Expenses/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Amount,Date,Description,Category")] Expense expense)

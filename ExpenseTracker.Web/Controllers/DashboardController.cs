@@ -1,4 +1,4 @@
-﻿using ExpenseTracker.Web.Data;
+п»їusing ExpenseTracker.Web.Data;
 using ExpenseTracker.Web.Models;
 using ExpenseTracker.Web.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
@@ -54,18 +54,19 @@ namespace ExpenseTracker.Web.Controllers
             {
                 expenses = expenses.Where(e => e.Amount <= maxAmount);
             }
-            
-            
-            
+
+
+
 
             decimal total = expenses.Any() ? expenses.Sum(e => e.Amount) : 0;
             model.Total = total;
 
             decimal monthtotal = expenses
-             .Where(e => e.Date.Month == now.Month && e.Date.Year == now.Year)
-             .Select(e => e.Amount)
-             .DefaultIfEmpty(0)
-             .Sum();
+            .ToList()
+            .Where(e => e.Date.Month == now.Month && e.Date.Year == now.Year)
+            .Select(e => e.Amount)
+            .DefaultIfEmpty(0)
+            .Sum();
 
             model.MonthTotal = monthtotal;
 
@@ -90,7 +91,7 @@ namespace ExpenseTracker.Web.Controllers
 
             model.Months = monthlyData.Select(x => x.Month).ToList();
             model.MonthlyTotals = monthlyData.Select(x => x.Total).ToList();
-            
+
             model.TopExpenses = expenses
             .OrderByDescending(e => e.Amount)
             .Take(5)

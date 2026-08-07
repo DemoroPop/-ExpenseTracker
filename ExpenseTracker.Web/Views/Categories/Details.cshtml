@@ -1,0 +1,26 @@
+п»ї@model Category
+
+@{
+    ViewData["Title"] = "Details";
+}
+<div class="container">
+     <div class="row justify-content-center">
+         <div class="col-md-6">
+            <div class="card mt-4 shadow">
+                <div class="card-header">
+                    <h4>Category Details</h4>
+                </div>
+
+                <div class="card-body">
+                    <p class="mb-2">Name</p>
+                    <p>@Model.Name</p>
+                </div>
+
+                <div class="card-footer ">
+                    <a class="btn btn-primary me-2" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+                    <a class="btn btn-secondary" asp-action="Index">Back to List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

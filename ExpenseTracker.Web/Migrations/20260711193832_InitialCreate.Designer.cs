@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace ExpenseTracker.Web.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260411221256_AddCategory")]
-    partial class AddCategory
+    [Migration("20260711193832_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

@@ -1,0 +1,21 @@
+п»ї@model ExpenseTracker.Web.Models.Category
+<div class="container">
+    <div class="card">
+        <form asp-controller="Categories"
+              asp-action="Create"
+              method="post">
+                <div class="card-header">
+                    <h4>Create Category</h4>
+                </div>
+                <div class="card-body">
+                        <label class="form-label mb-2" asp-for="Name"></label>
+                        <input class="form-control" asp-for="Name" />
+                        <span asp-validation-for="Name"></span>
+                </div>
+                <div class="card-footer">
+                      <button class="btn btn-primary" type="submit">Create</button>
+                      <a class="btn btn-secondary" asp-action="Index">Back to List</a>
+                </div>
+            </form>
+    </div>
+</div>
