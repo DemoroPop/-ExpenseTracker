@@ -51,7 +51,9 @@ namespace ExpenseTracker.Web.Controllers
 
         public async Task<IActionResult> Index()
         {
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             IQueryable<Category> categories = _context.Categories;
+            categories = categories.Where(с => с.UserId == userId);
             return View(await categories.ToListAsync());
         }
 
@@ -61,7 +63,10 @@ namespace ExpenseTracker.Web.Controllers
             {
                 return NotFound();
             }
-            var category = await _context.Categories.FirstOrDefaultAsync(c => c.Id == id);
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            IQueryable<Category> categories = _context.Categories;
+            categories = categories.Where(c => c.UserId == userId);    
+            var category = await categories.FirstOrDefaultAsync(c => c.Id == id);
             if (category == null)
             {
                 return NotFound();
@@ -77,7 +82,10 @@ namespace ExpenseTracker.Web.Controllers
             {
                 return NotFound();
             }
-            var category = await _context.Categories.FirstOrDefaultAsync(c => c.Id == id);
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            IQueryable<Category> categories = _context.Categories;
+            categories = categories.Where(c => c.UserId == userId);
+            var category = await categories.FirstOrDefaultAsync(c => c.Id == id);
             if (category == null)
             {
                 return NotFound();
@@ -94,8 +102,19 @@ namespace ExpenseTracker.Web.Controllers
             {
                 return NotFound();
             }
-            _context.Categories.Update(category);
+            
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            IQueryable<Category> categories = _context.Categories;
+            categories = categories.Where(c => c.UserId == userId);
+            var categoryFromDb = await categories.FirstOrDefaultAsync(c => c.Id == id);
+            if (categoryFromDb == null) 
+            {
+                return NotFound();
+            }
+            categoryFromDb.Name = category.Name;
             await _context.SaveChangesAsync();
+            
+            
 
             return RedirectToAction("Index");
         }
@@ -105,7 +124,10 @@ namespace ExpenseTracker.Web.Controllers
             {
                 return NotFound();
             }
-            var category = await _context.Categories.FirstOrDefaultAsync(c => c.Id == id);
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            IQueryable<Category> categories = _context.Categories;
+            categories = categories.Where(c => c.UserId == userId);
+            var category = await categories.FirstOrDefaultAsync(c => c.Id == id);
             if(category == null)
             {
                 return NotFound();
@@ -116,7 +138,12 @@ namespace ExpenseTracker.Web.Controllers
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
-            var category = await _context.Categories.FindAsync(id);
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var category = await _context.Categories.FirstOrDefaultAsync(c => c.Id == id && c.UserId == userId);
+            if(category == null)
+            {
+                return NotFound();
+            }
             _context.Categories.Remove(category);
              await _context.SaveChangesAsync();
              return RedirectToAction("Index");

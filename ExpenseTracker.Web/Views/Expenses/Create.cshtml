@@ -30,7 +30,7 @@
                     <div class="mb-3">
                             <label class="form-label" asp-for="CategoryId"></label>
                             <select class="form-select mb-4" asp-for="CategoryId">
-                            <option value="">Р’РёР±РµСЂС–С‚СЊ РєР°С‚РµРіРѕСЂС–СЋ</option>
+                            <option value="">Виберіть категорію</option>
                             @foreach(var el in ViewBag.CategoryList)
                             {
                                 <option value="@el.Id">@el.Name</option>
