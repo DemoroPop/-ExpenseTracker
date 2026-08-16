@@ -34,10 +34,13 @@ namespace ExpenseTracker.Web.Controllers
             return View(await expenses.ToListAsync());
 
         }
-        private void LoadCategories()
+        private  void LoadCategories()
         {
-            var categories = _context.Categories.ToList();
-            ViewBag.CategoryList = categories;
+            
+            IQueryable<Category> categories = _context.Categories;
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            categories = categories.Where(c => c.UserId == userId);
+            ViewBag.CategoryList = categories.ToList();
         }
 
         // GET: Expenses/Details/5
@@ -93,8 +96,10 @@ namespace ExpenseTracker.Web.Controllers
             {
                 return NotFound();
             }
-
-            var expense = await _context.Expenses.FindAsync(id);
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            
+            var expense = await _context.Expenses
+                .FirstOrDefaultAsync(m => m.Id == id && m.UserId == userId);
             if (expense == null)
             {
                 return NotFound();
@@ -105,7 +110,7 @@ namespace ExpenseTracker.Web.Controllers
         // POST: Expenses/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Amount,Date,Description,Category")] Expense expense)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Amount,Date,Description,CategoryId")] Expense expense)
         {
             if (id != expense.Id)
             {
@@ -116,9 +121,21 @@ namespace ExpenseTracker.Web.Controllers
             {
                 try
                 {
-                    _context.Update(expense);
+                   
+                    string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                    var expenseFromDb = await _context.Expenses.FirstOrDefaultAsync(e => e.Id == id && e.UserId == userId); 
+                    if(expenseFromDb == null) 
+                    {
+                        return NotFound();
+                    }
+                    expenseFromDb.Amount = expense.Amount;
+                    expenseFromDb.Date = expense.Date;
+                    expenseFromDb.Description = expense.Description;
+                    expenseFromDb.CategoryId = expense.CategoryId;
                     await _context.SaveChangesAsync();
+                    
                 }
+                
                 catch (DbUpdateConcurrencyException)
                 {
                     if (!ExpenseExists(expense.Id))
@@ -142,9 +159,9 @@ namespace ExpenseTracker.Web.Controllers
             {
                 return NotFound();
             }
-
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var expense = await _context.Expenses
-                .FirstOrDefaultAsync(m => m.Id == id);
+                .FirstOrDefaultAsync(e => e.Id == id && e.UserId == userId);
             if (expense == null)
             {
                 return NotFound();
@@ -158,7 +175,10 @@ namespace ExpenseTracker.Web.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var expense = await _context.Expenses.FindAsync(id);
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var expense = await _context.Expenses
+                .FirstOrDefaultAsync(e => e.Id == id && e.UserId == userId);
+           
             if (expense != null)
             {
                 _context.Expenses.Remove(expense);
