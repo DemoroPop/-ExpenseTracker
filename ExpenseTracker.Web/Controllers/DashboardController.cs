@@ -21,7 +21,12 @@ namespace ExpenseTracker.Web.Controllers
         {
             DateTime now = DateTime.Now;
             DashboardViewModel model = new DashboardViewModel();
-            var categories = _context.Expenses
+
+            IQueryable<Expense> expenses = _context.Expenses;
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            expenses = expenses.Where(e => e.UserId == userId);
+
+            var categories = expenses
             .Select(e => e.Category)
             .Distinct()
             .ToList();
@@ -29,9 +34,7 @@ namespace ExpenseTracker.Web.Controllers
             ViewBag.Categories = categories;
             ViewBag.SelectedCategory = category;
 
-            IQueryable<Expense> expenses = _context.Expenses;
-            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            expenses = expenses.Where(e => e.UserId == userId);
+
 
             if (from != null)
             {
@@ -40,7 +43,7 @@ namespace ExpenseTracker.Web.Controllers
 
             if (to != null)
             {
-                expenses = expenses.Where(e => e.Date <= to);
+                expenses = expenses.Where(e => e.Date <= to.Value.Date.AddDays(1));
             }
             if (!string.IsNullOrEmpty(category))
             {
@@ -80,17 +83,17 @@ namespace ExpenseTracker.Web.Controllers
                 .ToList();
 
             var monthlyData = expenses
-                .GroupBy(e => e.Date.Month)
-                .Select(g => new
+                .GroupBy(e => new { e.Date.Month, e.Date.Year })
+                .Select(g => new MonthlyExpense
                 {
-                    Month = g.Key,
+                    Month = g.Key.Month,
+                    Year = g.Key.Year,
                     Total = g.Sum(x => x.Amount)
                 })
                 .OrderBy(x => x.Month)
                 .ToList();
 
-            model.Months = monthlyData.Select(x => x.Month).ToList();
-            model.MonthlyTotals = monthlyData.Select(x => x.Total).ToList();
+            model.MonthlyExpenses = monthlyData;
 
             model.TopExpenses = expenses
             .OrderByDescending(e => e.Amount)

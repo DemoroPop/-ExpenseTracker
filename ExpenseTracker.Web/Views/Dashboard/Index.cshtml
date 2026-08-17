@@ -1,16 +1,16 @@
-﻿@model ExpenseTracker.Web.Models.ViewModels.DashboardViewModel
+п»ї@model ExpenseTracker.Web.Models.ViewModels.DashboardViewModel
 <form method="get" class="row mb-4">
 
     <div class="col-md-3">
-        <label>Від</label>
+        <label>Р’С–Рґ</label>
         <input type="date" name="from" value="@Context.Request.Query["from"]" class="form-control" />
     </div>
     <div class="col-md-3">
-        <label>До</label>
+        <label>Р”Рѕ</label>
         <input type="date" name="to" value="@Context.Request.Query["to"]" class="form-control" />
     </div>
     <div class="col-md-3">
-        <label>Мін сума</label>
+        <label>РњС–РЅ СЃСѓРјР°</label>
         <input type="number" name="minAmount" value="@Context.Request.Query["minAmount"]" />
     </div>
     <div class="col-md-3">
@@ -18,20 +18,20 @@
     </div>
 
     <div class="col-md-3">
-        <label>Категорія</label>
+        <label>РљР°С‚РµРіРѕСЂС–СЏ</label>
         <select name="category" class="form-control">
 
-            <option value="">Всі</option>
+            <option value="">Р’СЃС–</option>
 
             @foreach (var c in ViewBag.Categories)
             {
-                if (ViewBag.SelectedCategory == c)
+                if (ViewBag.SelectedCategory == c.Name)
                 {
-                    <option value="@c" selected>@c</option>
+                    <option value="@c.Name" selected>@c.Name</option>
                 }
                 else
                 {
-                    <option value="@c">@c</option>
+                    <option value="@c.Name">@c.Name</option>
                 }
             }
 
@@ -40,7 +40,7 @@
 
     <div class="col-md-3 d-flex align-items-end">
         <button type="submit" class="btn btn-primary">
-            Фільтрувати
+            Р¤С–Р»СЊС‚СЂСѓРІР°С‚Рё
         </button>
     </div>
 
@@ -51,8 +51,8 @@
     <div class="col-md-6">
         <div class="card shadow-sm border-0">
             <div class="card-body">
-                <h6 class="text-muted">Всього витрат</h6>
-                <h3 class="fw-bold">@Model.Total.ToString("F2") zł</h3>
+                <h6 class="text-muted">Р’СЃСЊРѕРіРѕ РІРёС‚СЂР°С‚</h6>
+                <h3 class="fw-bold">@Model.Total.ToString("F2") zЕ‚</h3>
             </div>
         </div>
     </div>
@@ -60,20 +60,20 @@
     <div class="col-md-6">
         <div class="card shadow-sm border-0">
             <div class="card-body">
-                <h6 class="text-muted">Витрати за місяць</h6>
-                <h3 class="fw-bold">@Model.MonthTotal.ToString("F2") zł</h3>
+                <h6 class="text-muted">Р’РёС‚СЂР°С‚Рё Р·Р° РјС–СЃСЏС†СЊ</h6>
+                <h3 class="fw-bold">@Model.MonthTotal.ToString("F2") zЕ‚</h3>
             </div>
         </div>
     </div>
 </div>
 
-<h3 class="mb-3">Витрати по категоріях</h3>
+<h3 class="mb-3">Р’РёС‚СЂР°С‚Рё РїРѕ РєР°С‚РµРіРѕСЂС–СЏС…</h3>
 
 <table class="table table-striped table-hover shadow-sm">
     <thead>
         <tr>
-            <th>Категорія</th>
-            <th>Сума</th>
+            <th>РљР°С‚РµРіРѕСЂС–СЏ</th>
+            <th>РЎСѓРјР°</th>
         </tr>
     </thead>
     <tbody>
@@ -81,19 +81,19 @@
         {
             <tr>
                 <td>@item.Category</td>
-                <td>@item.Total.ToString("F2") zł</td>
+                <td>@item.Total.ToString("F2") zЕ‚</td>
             </tr>
         }
     </tbody>
 </table>
-<h3 class="mt-5">Топ 5 витрат</h3>
+<h3 class="mt-5">РўРѕРї 5 РІРёС‚СЂР°С‚</h3>
 
 <table class="table table-striped">
     <thead>
-        <tr>    
-            <th>Дата</th>
-            <th>Категорія</th>
-            <th>Сума</th>
+        <tr>
+            <th>Р”Р°С‚Р°</th>
+            <th>РљР°С‚РµРіРѕСЂС–СЏ</th>
+            <th>РЎСѓРјР°</th>
         </tr>
     </thead>
     <tbody>
@@ -101,16 +101,16 @@
         {
             <tr>
                 <td>@expense.Date.ToShortDateString()</td>
-                <td>@expense.Category</td>
-                <td>@expense.Amount.ToString("F2") zł</td>
+                <td>@expense.Category.Name</td>
+                <td>@expense.Amount.ToString("F2") zЕ‚</td>
             </tr>
         }
     </tbody>
 </table>
-<h3 class="mt-4">Графік витрат</h3>
+<h3 class="mt-4">Р“СЂР°С„С–Рє РІРёС‚СЂР°С‚</h3>
 
 <canvas id="categoryChart"></canvas>
-<h3 class="mt-5">Витрати по місяцях</h3>
+<h3 class="mt-5">Р’РёС‚СЂР°С‚Рё РїРѕ РјС–СЃСЏС†СЏС…</h3>
 
 <canvas id="monthlyChart"></canvas>
 @section Scripts {
@@ -144,18 +144,19 @@
             }
         });
                 const months = [
-        @foreach (var m in Model.Months)
+        @foreach (var m in Model.MonthlyExpenses)
         {
-                <text>"@m",</text>
+                <text>"@m.Year-@m.Month"</text>
         }
         ];
+                const total = [
+        @foreach (var t in Model.MonthlyExpenses)
+         {
+                <text>@t.Total,</text>
+         }
+         ];
 
-        const monthlyTotals = [
-        @foreach (var t in Model.MonthlyTotals)
-        {
-                <text>@t,</text>
-        }
-        ];
+
 
         const monthlyCtx = document.getElementById('monthlyChart');
 
@@ -164,8 +165,8 @@
             data: {
                 labels: months,
                 datasets: [{
-                    label: 'Витрати',
-                    data: monthlyTotals,
+                    label: 'Р’РёС‚СЂР°С‚Рё',
+                    data: total,
                     borderWidth: 2,
                     fill: false
                 }]

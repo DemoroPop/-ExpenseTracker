@@ -53,7 +53,7 @@ namespace ExpenseTracker.Web.Controllers
         {
             string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             IQueryable<Category> categories = _context.Categories;
-            categories = categories.Where(с => с.UserId == userId);
+            categories = categories.Where(c => c.UserId == userId);
             return View(await categories.ToListAsync());
         }
 
