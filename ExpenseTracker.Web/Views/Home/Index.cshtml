@@ -2,7 +2,79 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero">
+    <h1 class="display-4">ExpenseTracker</h1>
+    <p>Take control of your expenses.</p>
+    <p>
+        Track your spending, organize categories,
+        and understand where your money goes.
+    </p>
+
+    <a class="btn btn-primary hero-btn-primary"
+       asp-controller="Dashboard"
+       asp-action="Index">
+        Get Started
+    </a>
+
+    <a class="btn btn-secondary hero-btn-secondary"
+       asp-area="Identity"
+       asp-page="/Account/Login">
+        Login
+    </a>
+</div>
+
+<div class="container feature-section">
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="card feature-card">
+                <div class="card-body">
+                    <h4>Track Your Expenses</h4>
+                    <p>
+                        Record your expenses, track your spending,
+                        and keep your finances organized.
+                    </p>
+                    <a class="btn btn-secondary feature-card-button"
+                       asp-controller="Expenses"
+                       asp-action="Index">
+                        View Expenses
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card feature-card">
+                <div class="card-body">
+                    <h4>Organize Your Categories</h4>
+                    <p>
+                        Group your expenses into categories
+                        and easily understand where your money goes.
+                    </p>
+                    <a class="btn btn-secondary feature-card-button"
+                       asp-controller="Categories"
+                       asp-action="Index">
+                        View Categories
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card feature-card">
+                <div class="card-body">
+                    <h4>Understand Your Spending</h4>
+                    <p>
+                        Analyze your expenses with statistics,
+                        filters, and visual charts.
+                    </p>
+                    <a class="btn btn-secondary feature-card-button"
+                       asp-controller="Dashboard"
+                       asp-action="Index">
+                        View Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

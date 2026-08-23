@@ -29,3 +29,103 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+.app-navbar {
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #0f172a, #172554);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+    .app-navbar .nav-link {
+        color: #cbd5e1;
+        transition: 0.2s ease;
+    }
+        .app-navbar .nav-link:hover {
+            color: white;
+        }
+        .app-navbar .nav-link.active {
+            color: #ffffff;
+            font-weight: 600;
+            background: linear-gradient(135deg, #1e3a5f, #274f7d);
+            border-radius: 10px;
+            padding: 8px 14px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.35);
+        }
+                .app-navbar .navbar-brand {
+                    color: azure;
+                    font-size: 22px;
+                    font-weight: 700;
+                }
+.app-navbar .logout-link {
+    color: #cbd5e1;
+}
+    .app-navbar .logout-link:hover {
+        color: #ffffff;
+    }
+.app-navbar .navbar-nav {
+    gap: 10px;
+}
+.app-navbar .auth-nav {
+    gap: 30px;
+}
+.app-navbar .auth-nav .nav-link:hover{
+    color: white;
+}
+.hero {
+    text-align: center;
+    padding: 100px 20px 80px;
+    background: linear-gradient(135deg, #eff6ff, #eef2ff);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+.hero-btn-primary {
+    background: #2563eb;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+    .hero-btn-primary:hover {
+        background: #1e40af;
+    }
+.hero-btn-secondary {
+    background: transparent;
+    color: #1e3a8a;
+    border: 2px solid #2563eb;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+.hero-btn-secondary:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+.feature-card {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.feature-card .card-body {
+    padding: 1.5rem;
+}
+.feature-section {
+    margin-top: 3.5rem;
+}
+.feature-card-button {
+    background-color: #e8efff;
+    color: #1e3a8a;
+    border: 1px solid #bfdbfe;
+}
+
+    .feature-card-button:hover {
+        background-color: #2563eb;
+        color: #ffffff;
+        border-color: #2563eb;
+    }
+.summary-card {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
