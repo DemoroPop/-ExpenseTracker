@@ -3,47 +3,80 @@
 @{
     ViewData["Title"] = "Edit";
 }
+<form asp-action="Edit">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card expense-form-card">
 
-<h1>Edit</h1>
+                    <div class="card-header expense-form-header">
+                        <h4>Edit Expense</h4>
+                    </div>
 
-<h4>Expense</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="Amount" class="control-label"></label>
-                <input asp-for="Amount" class="form-control" />
-                <span asp-validation-for="Amount" class="text-danger"></span>
+                    <div class="card-body expense-form-body">
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Amount" class="control-label"></label>
+                                <input asp-for="Amount" class="form-control" />
+                                <span asp-validation-for="Amount" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Date" class="control-label"></label>
+                                <input asp-for="Date" class="form-control" />
+                                <span asp-validation-for="Date" class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Description" class="control-label"></label>
+                            <input asp-for="Description" class="form-control" />
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="CategoryId">Category</label>
+
+                            <select class="form-select" asp-for="CategoryId">
+                                <option value="">Select a category</option>
+
+                                @foreach (var el in ViewBag.CategoryList)
+                                {
+                                    if (el.Id == Model.CategoryId)
+                                    {
+                                        <option value="@el.Id" selected>@el.Name</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@el.Id">@el.Name</option>
+                                    }
+                                }
+                            </select>
+
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer expense-form-footer">
+                        <button class="btn btn-primary" type="submit">Save Changes</button>
+                        <a class="btn expense-back-btn" asp-action="Index">Back to List</a>
+                    </div>
+
+                </div>
             </div>
-            <div class="form-group">
-                <label asp-for="Date" class="control-label"></label>
-                <input asp-for="Date" class="form-control" />
-                <span asp-validation-for="Date" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Description" class="control-label"></label>
-                <input asp-for="Description" class="form-control" />
-                <span asp-validation-for="Description" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Category" class="control-label"></label>
-                <input asp-for="Category" class="form-control" />
-                <span asp-validation-for="Category" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+        </div>
     </div>
-</div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
+</form>
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

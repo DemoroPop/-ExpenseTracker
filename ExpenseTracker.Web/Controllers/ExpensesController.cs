@@ -53,7 +53,8 @@ namespace ExpenseTracker.Web.Controllers
             }
             string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var expense = await _context.Expenses
-                .FirstOrDefaultAsync(m => m.Id == id && m.UserId == userId);
+                .Include(e => e.Category)
+                .FirstOrDefaultAsync(e => e.Id == id && e.UserId == userId);
             if (expense == null)
             {
                 return NotFound();
@@ -89,7 +90,6 @@ namespace ExpenseTracker.Web.Controllers
         }
 
 
-        // GET: Expenses/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -104,10 +104,10 @@ namespace ExpenseTracker.Web.Controllers
             {
                 return NotFound();
             }
+            LoadCategories();
             return View(expense);
         }
 
-        // POST: Expenses/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Amount,Date,Description,CategoryId")] Expense expense)
@@ -149,10 +149,10 @@ namespace ExpenseTracker.Web.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
+            LoadCategories();
             return View(expense);
         }
 
-        // GET: Expenses/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -161,16 +161,16 @@ namespace ExpenseTracker.Web.Controllers
             }
             string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var expense = await _context.Expenses
+                .Include(e => e.Category)
                 .FirstOrDefaultAsync(e => e.Id == id && e.UserId == userId);
+
             if (expense == null)
             {
                 return NotFound();
             }
-
             return View(expense);
         }
 
-        // POST: Expenses/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

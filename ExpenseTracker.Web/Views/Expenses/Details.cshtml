@@ -1,42 +1,64 @@
 ﻿@model ExpenseTracker.Web.Models.Expense
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Expense Details";
 }
 
-<h1>Details</h1>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
 
-<div>
-    <h4>Expense</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Amount)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Amount)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Date)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Date)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Description)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Description)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Category)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Category)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+            <div class="card expense-form-card">
+
+                <div class="card-header expense-form-header">
+                    <h4>Expense Details</h4>
+                </div>
+
+                <div class="card-body expense-form-body">
+
+                    <dl class="row mb-0">
+
+                        <dt class="col-sm-4">Amount</dt>
+                        <dd class="col-sm-8 expense-amount">
+                            @Model.Amount.ToString("N2") zł
+                        </dd>
+
+                        <dt class="col-sm-4">Date</dt>
+                        <dd class="col-sm-8 expense-date">
+                            @Model.Date.ToString("dd.MM.yyyy")
+                        </dd>
+
+                        <dt class="col-sm-4">Description</dt>
+                        <dd class="col-sm-8 expense-description">
+                            @Model.Description
+                        </dd>
+
+                        <dt class="col-sm-4">Category</dt>
+                        <dd class="col-sm-8 expense-name">
+                            @Model.Category.Name
+                        </dd>
+
+                    </dl>
+
+                </div>
+
+                <div class="card-footer expense-form-footer">
+
+                    <a class="btn btn-primary"
+                       asp-action="Edit"
+                       asp-route-id="@Model.Id">
+                        Edit
+                    </a>
+
+                    <a class="btn expense-back-btn"
+                       asp-action="Index">
+                        Back to List
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
 </div>
