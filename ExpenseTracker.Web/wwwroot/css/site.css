@@ -332,3 +332,27 @@ body {
 .expenses-table {
     min-width: 700px;
 }
+.category-name-column {
+    width: 65%;
+}
+
+.category-actions-column {
+    width: 35%;
+}
+
+.category-actions {
+    white-space: nowrap;
+}
+
+.category-name {
+    font-weight: 500;
+    color: #1e293b;
+}
+.categories-table-card .card-body {
+    padding: 1.25rem;
+}
+
+.categories-table-card .table td,
+.categories-table-card .table th {
+    padding: 0.8rem 0.75rem;
+}
