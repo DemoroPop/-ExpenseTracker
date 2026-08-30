@@ -1,26 +1,39 @@
 @model Category
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Category Details";
 }
+
 <div class="container">
-     <div class="row justify-content-center">
-         <div class="col-md-6">
-            <div class="card mt-4 shadow">
-                <div class="card-header">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card expense-form-card">
+
+                <div class="card-header expense-form-header">
                     <h4>Category Details</h4>
                 </div>
 
-                <div class="card-body">
-                    <p class="mb-2">Name</p>
-                    <p>@Model.Name</p>
+                <div class="card-body expense-form-body">
+                    <p class="mb-2 text-muted">Name</p>
+                    <p class="fw-bold">@Model.Name</p>
                 </div>
 
-                <div class="card-footer ">
-                    <a class="btn btn-primary me-2" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
-                    <a class="btn btn-secondary" asp-action="Index">Back to List</a>
+                <div class="card-footer expense-form-footer">
+                    <a class="btn btn-primary me-2"
+                       asp-action="Edit"
+                       asp-route-id="@Model.Id">
+                        Edit
+                    </a>
+
+                    <a class="btn expense-back-btn"
+                       asp-action="Index">
+                        Back to List
+                    </a>
                 </div>
+
             </div>
+
         </div>
     </div>
 </div>

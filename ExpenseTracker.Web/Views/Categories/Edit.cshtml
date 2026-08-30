@@ -1,24 +1,53 @@
-@model Category
-<div class="container">
-    <div class="card">
-        <form method="post">
-        <div class="card-header">
-            <h2>Edit Category</h2>
-        </div>
-
-        <div class="card-body">
-                <label class="form-label mb-2" asp-for="Name"></label>
-                <input class="form-control" asp-for="Name" />
-                <input type="hidden" asp-for="Id" />
-                <span asp-validation-for="Name"></span>
-        </div>
-        <div class="card-footer">
-             <button class="btn btn-primary me-2" type="submit">Save</button>
-             <a class="btn btn-secondary" asp-action="Index">Back to List</a>
-        </div>
-        </form>
-    </div>
-</div>
+@model ExpenseTracker.Web.Models.Category
 
 @{
+    ViewData["Title"] = "Edit Category";
+}
+
+<form asp-controller="Categories" asp-action="Edit" method="post">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="card expense-form-card">
+
+                    <div class="card-header expense-form-header">
+                        <h4>Edit Category</h4>
+                    </div>
+
+                    <div class="card-body expense-form-body">
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label class="form-label" asp-for="Name"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer expense-form-footer">
+                        <button class="btn btn-primary" type="submit">
+                            Save Changes
+                        </button>
+
+                        <a class="btn expense-back-btn" asp-action="Index">
+                            Back to List
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

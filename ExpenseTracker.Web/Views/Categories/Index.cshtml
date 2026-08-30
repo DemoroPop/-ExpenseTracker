@@ -1,30 +1,55 @@
 @model List<Category>
 
-<h1>Categories</h1>
-<a asp-action="Create">Create new category</a>
-<table>
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Categories</h2>
 
+    <a class="btn btn-primary" asp-action="Create">
+        Add Category
+    </a>
+</div>
 
- <tbody>
-    @foreach(var category in Model)
-    {
-        <tr>
-            <td>
-                @category.Name
-            </td>
-            <td>
-                <a asp-action="Details" asp-route-id="@category.Id">Details</a>
-                <a asp-action="Edit" asp-route-id="@category.Id">Edit</a>
-                <a asp-action="Delete" asp-route-id="@category.Id"> Delete</a>
-            </td>
-        </tr>
+<div class="card expenses-table-card">
+    <div class="card-body">
+        <div class="expenses-table-wrapper">
+            <table class="table expenses-table mb-0">
+                <thead>
+                    <tr>
+                        <th class="category-name-column">Name</th>
+                        <th class="category-actions-column">Actions</th>
+                    </tr>
+                </thead>
 
-    }
- </tbody>
-</table>
+                <tbody>
+                    @foreach (var category in Model)
+                    {
+                        <tr>
+                            <td class="category-name">
+                                @category.Name
+                            </td>
+
+                            <td class="category-actions">
+                                <a class="expense-action"
+                                   asp-action="Details"
+                                   asp-route-id="@category.Id">
+                                    Details
+                                </a>
+
+                                <a class="expense-action"
+                                   asp-action="Edit"
+                                   asp-route-id="@category.Id">
+                                    Edit
+                                </a>
+
+                                <a class="expense-action delete-action"
+                                   asp-action="Delete"
+                                   asp-route-id="@category.Id">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

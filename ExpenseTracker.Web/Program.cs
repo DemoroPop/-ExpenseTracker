@@ -1,6 +1,8 @@
-using Microsoft.EntityFrameworkCore;
 using ExpenseTracker.Web.Data;
+using ExpenseTracker.Web.Services;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.UI.Services;
 
 
 
@@ -15,7 +17,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddDefaultIdentity<IdentityUser>()
     .AddEntityFrameworkStores<AppDbContext>();
-
+builder.Services.AddTransient<IEmailSender, EmailSender>();
 
 var app = builder.Build();
 
